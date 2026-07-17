@@ -3,6 +3,9 @@ import { DRACOLoader, GLTF, GLTFLoader } from "three-stdlib";
 import { setCharTimeline, setAllTimeline } from "../../utils/GsapScroll";
 import { decryptFile } from "./decrypt";
 
+const findByNames = (object: THREE.Object3D, names: string[]) =>
+  names.map((name) => object.getObjectByName(name)).find(Boolean) ?? null;
+
 const setCharacter = (
   renderer: THREE.WebGLRenderer,
   scene: THREE.Scene,
@@ -32,17 +35,33 @@ const setCharacter = (
               if (child.isMesh) {
                 const mesh = child as THREE.Mesh;
 
-                // Change clothing colors to match site theme
+                // Character style tuning for a softer/feminine look
                 if (mesh.material) {
-                  if (mesh.name === "BODY.SHIRT") { // The shirt mesh
-                    const newMat = (mesh.material as THREE.Material).clone() as THREE.MeshStandardMaterial;
-                    newMat.color = new THREE.Color("#8B4513");
+                  const meshName = mesh.name.toLowerCase();
+                  const newMat = (
+                    mesh.material as THREE.Material
+                  ).clone() as THREE.MeshStandardMaterial;
+
+                  if (meshName.includes("shirt")) {
+                    newMat.color = new THREE.Color("#A855F7");
                     mesh.material = newMat;
-                  } else if (mesh.name === "Pant") {
-                    const newMat = (mesh.material as THREE.Material).clone() as THREE.MeshStandardMaterial;
-                    newMat.color = new THREE.Color("#000000");
+                  } else if (meshName.includes("pant")) {
+                    newMat.color = new THREE.Color("#2B2D42");
+                    mesh.material = newMat;
+                  } else if (
+                    meshName.includes("hair") ||
+                    meshName.includes("eyebrow")
+                  ) {
+                    newMat.color = new THREE.Color("#5A3A2E");
+                    mesh.material = newMat;
+                  } else if (meshName.includes("shoe")) {
+                    newMat.color = new THREE.Color("#F4F1EC");
                     mesh.material = newMat;
                   }
+                }
+
+                if (child.name.toLowerCase().startsWith("cap")) {
+                  child.visible = false;
                 }
 
                 child.castShadow = true;
@@ -53,8 +72,15 @@ const setCharacter = (
             resolve(gltf);
             setCharTimeline(character, camera);
             setAllTimeline();
-            character!.getObjectByName("footR")!.position.y = 3.36;
-            character!.getObjectByName("footL")!.position.y = 3.36;
+            const rightFoot = findByNames(character, ["footR", "foot.R"]);
+            const leftFoot = findByNames(character, ["footL", "foot.L"]);
+
+            if (rightFoot) {
+              rightFoot.position.y = 3.36;
+            }
+            if (leftFoot) {
+              leftFoot.position.y = 3.36;
+            }
 
             // Monitor scale is handled by GsapScroll.ts animations
 
