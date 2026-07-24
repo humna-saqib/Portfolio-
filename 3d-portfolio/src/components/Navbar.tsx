@@ -52,7 +52,7 @@ const Navbar = () => {
           target="_blank"
           rel="noreferrer"
         >
-          linkedin.com/in/humnasqb
+          linkedin.com/in/humna-saqib
         </a>
         <ul>
           <li>

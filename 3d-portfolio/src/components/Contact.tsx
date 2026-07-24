@@ -11,12 +11,12 @@ const Contact = () => {
             <h4>Connect</h4>
             <p>
               <a
-                href="https://linkedin.com/in/humnasqb"
+                href="https://linkedin.com/in/humna-saqib"
                 target="_blank"
                 rel="noreferrer"
                 data-cursor="disable"
               >
-                LinkedIn — humnasqb
+                LinkedIn — humna-saqib
               </a>
             </p>
             <p>
@@ -44,7 +44,7 @@ const Contact = () => {
               GitHub <MdArrowOutward />
             </a>
             <a
-              href="https://linkedin.com/in/humnasqb"
+              href="https://linkedin.com/in/humna-saqib"
               target="_blank"
               rel="noreferrer"
               data-cursor="disable"
