@@ -69,7 +69,7 @@ const SocialIcons = () => {
         </span>
         <span>
           <a
-            href="https://linkedin.com/in/humnasqb"
+            href="https://linkedin.com/in/humna-saqib"
             target="_blank"
             rel="noreferrer"
           >

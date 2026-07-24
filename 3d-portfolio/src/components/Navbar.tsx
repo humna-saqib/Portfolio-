@@ -46,7 +46,7 @@ const Navbar = () => {
           HS
         </a>
         <a
-          href="https://linkedin.com/in/humnasqb"
+          href="https://linkedin.com/in/humna-saqib"
           className="navbar-connect"
           data-cursor="disable"
           target="_blank"
