@@ -13,13 +13,20 @@ import {
 
 const textureLoader = new THREE.TextureLoader();
 const imageUrls = [
+  "/images/python.webp",
+  "/images/fastapi.webp",
   "/images/react2.webp",
   "/images/next2.webp",
   "/images/node2.webp",
-  "/images/express.webp",
   "/images/mongo.webp",
   "/images/mysql.webp",
   "/images/javascript.webp",
+  "/images/tensorflow.webp",
+  "/images/sklearn.webp",
+  "/images/spacy.webp",
+  "/images/django.webp",
+  "/images/cplusplus.webp",
+  "/images/playwright.webp",
 ];
 const textures = imageUrls.map((url) => textureLoader.load(url));
 
