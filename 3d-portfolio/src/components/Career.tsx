@@ -21,7 +21,7 @@ const Career = () => {
               <h3>NOW</h3>
             </div>
             <p>
-              Mar 2023 – Mar 2027. Currently in my 7th semester, focused on
+              Mar 2023 – Mar 2027. Currently in my 8th semester, focused on
               Machine Learning, Deep Learning, NLP, Web Development, Data
               Structures & Algorithms, OOP, and Database Systems.
             </p>

@@ -1,0 +1,172 @@
+.experience-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  place-items: center;
+  justify-content: center;
+  position: relative;
+  opacity: 1;
+  height: auto;
+  margin: auto;
+  margin-bottom: 150px;
+  padding: 80px 0px;
+}
+
+.experience-section h2 {
+  font-size: 70px;
+  font-weight: 500;
+  text-align: center;
+  margin-top: 0;
+  margin-bottom: 90px;
+}
+
+.experience-section h2 > span {
+  color: var(--accentColor);
+}
+
+.experience-bubbles {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 60px;
+  width: 100%;
+}
+
+.experience-bubble {
+  position: relative;
+  flex: 1 1 380px;
+  max-width: 440px;
+  border-radius: 32px;
+  padding: 44px 38px;
+  box-sizing: border-box;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+  animation: experienceFloat 6s ease-in-out infinite;
+}
+
+.experience-bubble-alt {
+  animation-delay: 1.5s;
+}
+
+.experience-bubble-glow {
+  position: absolute;
+  top: -60px;
+  right: -60px;
+  width: 200px;
+  height: 200px;
+  background-color: #ec7fae;
+  box-shadow: inset -50px 40px 50px rgba(200, 60, 120, 0.55);
+  filter: blur(60px);
+  border-radius: 50%;
+  opacity: 0.35;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.experience-bubble-content {
+  position: relative;
+  z-index: 1;
+}
+
+.experience-bubble h3 {
+  font-size: 40px;
+  font-weight: 600;
+  margin: 0 0 10px;
+  color: var(--accentColor);
+  opacity: 0.9;
+}
+
+.experience-bubble h4 {
+  font-size: 24px;
+  line-height: 30px;
+  font-weight: 600;
+  margin: 0;
+}
+
+.experience-bubble h5 {
+  font-weight: 400;
+  font-size: 17px;
+  margin: 8px 0 14px;
+  color: #c9578c;
+}
+
+.experience-meta {
+  display: block;
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 0.3px;
+  opacity: 0.55;
+  margin-bottom: 14px;
+}
+
+.experience-bubble p {
+  font-size: 16px;
+  font-weight: 300;
+  line-height: 1.6;
+  margin: 0;
+  color: #cfc7cc;
+}
+
+@keyframes experienceFloat {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-14px);
+  }
+}
+
+@media only screen and (max-width: 1400px) {
+  .experience-section h2 {
+    font-size: 50px;
+  }
+}
+
+@media only screen and (max-width: 1025px) {
+  .experience-section {
+    padding: 70px 0px;
+    margin-bottom: 0;
+  }
+
+  .experience-bubbles {
+    gap: 40px;
+  }
+}
+
+@media only screen and (max-width: 900px) {
+  .experience-bubble {
+    flex: 1 1 100%;
+    max-width: 100%;
+    padding: 36px 28px;
+  }
+}
+
+@media only screen and (max-width: 600px) {
+  .experience-section h2 {
+    width: 100%;
+    font-size: 45px;
+    margin-top: 0px;
+    margin-bottom: 50px;
+  }
+
+  .experience-section {
+    padding-top: 50px;
+    align-items: start;
+    place-items: inherit;
+    justify-content: left;
+  }
+
+  .experience-bubble h3 {
+    font-size: 32px;
+  }
+
+  .experience-bubble h4 {
+    font-size: 20px;
+    line-height: 26px;
+  }
+}
