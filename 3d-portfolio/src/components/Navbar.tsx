@@ -45,15 +45,6 @@ const Navbar = () => {
         <a href="/#" className="navbar-title" data-cursor="disable">
           HS
         </a>
-        <a
-          href="https://linkedin.com/in/humna-saqib"
-          className="navbar-connect"
-          data-cursor="disable"
-          target="_blank"
-          rel="noreferrer"
-        >
-          linkedin.com/in/humna-saqib
-        </a>
         <ul>
           <li>
             <a data-href="#about" href="#about">
