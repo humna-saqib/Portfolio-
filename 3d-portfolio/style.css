@@ -1817,3 +1817,8 @@ a.cert {
   .sec[data-avatar="left"] .wrap { padding-left: calc(42vw - (100vw - min(1180px, 88vw)) / 2); }
   .sec[data-avatar="right"] .wrap { padding-right: calc(42vw - (100vw - min(1180px, 88vw)) / 2); }
 }
+
+/* certificates: two by two */
+@media (min-width: 700px) {
+  .certs { grid-template-columns: repeat(2, 1fr); }
+}
