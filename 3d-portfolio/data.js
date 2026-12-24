@@ -10,8 +10,12 @@ const tech = [
     ],
   },
   {
-    group: "Development & automation",
-    items: [["Python", "python"], ["FastAPI", "fastapi"], ["Django", "django"], ["Google Apps Script", "appsscript"]],
+    group: "Front end",
+    items: [["React", "react"], ["HTML", "html"], ["CSS", "css"]],
+  },
+  {
+    group: "Back end & data",
+    items: [["Python", "python"], ["FastAPI", "fastapi"], ["Django", "django"], ["Neon", "neon"], ["SQLite", "sqlite"], ["Google Apps Script", "appsscript"]],
   },
 ];
 
