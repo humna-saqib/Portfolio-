@@ -8,5 +8,16 @@
       "source": "/Humna_Saqib_AI_FullStack_Resume.pdf",
       "destination": "/resume.pdf"
     }
+  ],
+  "headers": [
+    {
+      "source": "/img/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=604800"
+        }
+      ]
+    }
   ]
 }

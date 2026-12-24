@@ -201,6 +201,8 @@ function locomotive() {
   const loco = new LocomotiveScroll({
     el: document.querySelector("#main"),
     smooth: true,
+    lerp: 0.18, // catches up with the mouse faster (default 0.1)
+    multiplier: 1.25, // each wheel turn moves further
     smartphone: { smooth: true },
     tablet: { smooth: true },
   });
@@ -284,16 +286,22 @@ const imageSeq = { frame: 0 };
 const frameUrl = (i) => `img/frame${String(i + 1).padStart(4, "0")}.webp`;
 for (let i = 0; i < frameCount; i++) images.push(new Image());
 let nextFrame = 0;
+const finest = window.innerWidth > 960 ? 1 : 2;
+const loadOrder = [];
+for (let step = 8; step >= finest; step /= 2)
+  for (let i = 0; i < frameCount; i += step)
+    if (!loadOrder.includes(i)) loadOrder.push(i);
 function loadFrames(count) {
-  for (let n = 0; n < count && nextFrame < frameCount; n++, nextFrame++) {
-    images[nextFrame].decoding = "async";
-    images[nextFrame].src = frameUrl(nextFrame);
+  for (let n = 0; n < count && nextFrame < loadOrder.length; n++, nextFrame++) {
+    const i = loadOrder[nextFrame];
+    images[i].decoding = "async";
+    images[i].src = frameUrl(i);
   }
 }
-loadFrames(40); // enough for the intro; the rest streams in quietly
+loadFrames(38); // every 8th picture: the whole page can animate early
 images[0].onload = render;
 function streamFrames() {
-  if (nextFrame >= frameCount) return;
+  if (nextFrame >= loadOrder.length) return;
   loadFrames(12);
   (window.requestIdleCallback || ((f) => setTimeout(f, 120)))(streamFrames);
 }
@@ -305,7 +313,7 @@ gsap.to(imageSeq, {
   snap: "frame",
   ease: "none",
   scrollTrigger: {
-    scrub: 0.3,
+    scrub: 0.1,
     trigger: "#main",
     start: "top top",
     endTrigger: "#contact",
@@ -377,7 +385,7 @@ function buildAvatarTimeline() {
       scroller: "#main",
       start: 0,
       end: total,
-      scrub: 0.6,
+      scrub: 0.3,
     },
   });
   avatarTl.set(avatarInner, { x: 0, y: 0, scale: 1, opacity: 1 }, 0);
