@@ -1807,6 +1807,13 @@ a.cert {
 /* projects: a grid in its own column, clear of the avatar */
 .work-grid { margin-top: 32px; max-width: 760px; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; }
 .work-grid .pcard { width: auto; }
+
+/* while it crosses to the other side, the avatar passes in front so it never hides */
+#avatar.gliding { z-index: 3; }
+
+/* each section is one screen: text on one half, the avatar resting on the other */
 @media (min-width: 961px) {
-  #work .wrap { width: auto; max-width: none; margin: 0; padding-left: max(6vw, calc((100vw - 1180px) / 2)); padding-right: 42vw; }
+  .sec[data-avatar] { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; }
+  .sec[data-avatar="left"] .wrap { padding-left: calc(42vw - (100vw - min(1180px, 88vw)) / 2); }
+  .sec[data-avatar="right"] .wrap { padding-right: calc(42vw - (100vw - min(1180px, 88vw)) / 2); }
 }

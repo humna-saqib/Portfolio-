@@ -381,10 +381,13 @@ function buildAvatarTimeline() {
     },
   });
   avatarTl.set(avatarInner, { x: 0, y: 0, scale: 1, opacity: 1 }, 0);
+  const glides = []; // scroll ranges where the avatar changes side
+  avatarHolder.classList.remove("gliding");
   if (desktop) {
-    document.querySelectorAll("[data-avatar]").forEach((sec) => {
+    document.querySelectorAll("[data-avatar]").forEach((sec, i) => {
       const start = Math.max(0, sec.offsetTop - vh * 0.95);
       const end = Math.max(start + 1, sec.offsetTop - vh * 0.35);
+      if (i > 0) glides.push([start, end]);
       avatarTl.to(
         avatarInner,
         {
@@ -403,6 +406,10 @@ function buildAvatarTimeline() {
     avatarTl.to(avatarInner, { opacity: 0, duration: vh * 0.5, ease: "none" }, start);
   }
   avatarTl.set({}, {}, total); // timeline length = page scroll length
+  avatarTl.eventCallback("onUpdate", () => {
+    const t = avatarTl.time();
+    avatarHolder.classList.toggle("gliding", glides.some(([a, b]) => t > a + 1 && t < b - 1));
+  });
 }
 buildAvatarTimeline();
 let resizeTimer;
