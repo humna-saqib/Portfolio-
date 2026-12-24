@@ -1800,3 +1800,6 @@ a.cert {
 
 /* short sections keep full height so the avatar can settle at the side */
 @media (min-width: 961px) { #experience.sec, #research.sec { min-height: 100vh; } }
+
+.lead.phone { margin: 0 0 32px; }
+.lead.phone a { color: inherit; }
