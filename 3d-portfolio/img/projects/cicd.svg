@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 380" font-family="Inter, system-ui, sans-serif">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0c1630"/><stop offset="1" stop-color="#16285a"/></linearGradient>
+<marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#6aa8ff"/></marker></defs>
+<rect width="760" height="380" fill="url(#g)"/>
+<g stroke="#223a78" stroke-width="1" opacity=".5"><path d="M0 95H760M0 190H760M0 285H760M190 0V380M380 0V380M570 0V380"/></g>
+<text x="40" y="54" font-size="22" font-weight="700" fill="#fff">CI/CD pipeline</text><text x="40" y="78" font-size="14" fill="#8fb4f0">GitHub Actions · Docker · Linux</text>
+<g stroke="#6aa8ff" stroke-width="2.5" fill="none" marker-end="url(#a)"><path d="M156 200H194"/><path d="M308 200H344"/><path d="M458 200H494"/><path d="M608 200H644"/></g>
+<g font-size="13" font-weight="600" text-anchor="middle">
+<g transform="translate(40 150)"><rect width="116" height="100" rx="18" fill="#1d3470" stroke="#3d62c9"/><circle cx="58" cy="38" r="15" fill="none" stroke="#fff" stroke-width="3"/><path d="M58 23V12M58 53V64" stroke="#fff" stroke-width="3"/><text x="58" y="86" fill="#fff">Commit</text></g>
+<g transform="translate(196 150)"><rect width="112" height="100" rx="18" fill="#1d3470" stroke="#3d62c9"/><path d="M38 30L28 40L38 50M74 30L84 40L74 50M62 24L50 56" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text x="56" y="86" fill="#fff">Build</text></g>
+<g transform="translate(346 150)"><rect width="112" height="100" rx="18" fill="#1d3470" stroke="#3d62c9"/><circle cx="56" cy="38" r="20" fill="#3ddc97"/><path d="M46 38L53 46L67 30" stroke="#0c1630" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text x="56" y="86" fill="#fff">Test</text></g>
+<g transform="translate(496 150)"><rect width="112" height="100" rx="18" fill="#1d3470" stroke="#3d62c9"/><g fill="#4aa8ff"><rect x="26" y="36" width="14" height="12" rx="2"/><rect x="42" y="36" width="14" height="12" rx="2"/><rect x="58" y="36" width="14" height="12" rx="2"/><rect x="42" y="22" width="14" height="12" rx="2"/><rect x="58" y="22" width="14" height="12" rx="2"/><path d="M20 52 C20 66 40 68 84 58 C92 54 94 48 90 46 H20Z"/></g><text x="56" y="86" fill="#fff">Docker</text></g>
+<g transform="translate(644 150)"><rect width="84" height="100" rx="18" fill="#1d3470" stroke="#3d62c9"/><path d="M20 52 C16 40 28 30 40 32 C44 22 60 22 62 34 C72 34 76 48 66 52Z" fill="#fff"/><path d="M42 60V74M42 74L36 68M42 74L48 68" stroke="#6aa8ff" stroke-width="3" fill="none" stroke-linecap="round"/><text x="42" y="92" font-size="12" fill="#fff">Deploy</text></g>
+</g>
+<g transform="translate(40 300)"><rect width="190" height="36" rx="18" fill="#ffffff1c"/><circle cx="22" cy="18" r="7" fill="#3ddc97"/><text x="38" y="23" font-size="14" fill="#fff">All checks passed</text></g>
+</svg>
