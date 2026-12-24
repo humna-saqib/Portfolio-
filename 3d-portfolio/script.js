@@ -30,7 +30,7 @@ projects.forEach((p, i) => {
   card.dataset.group = p.group;
   card.style.setProperty("--h", p.hue);
   const link = p.href
-    ? `<a class="go" href="${p.href}" target="_blank" rel="noopener">View code &nearr;</a>`
+    ? `<a class="go" href="${p.href}" target="_blank" rel="noopener">${p.cta} &nearr;</a>`
     : "";
   const art = p.img
     ? `<div class="art photo"><img src="${p.img}" alt="${p.title} preview" loading="lazy" decoding="async" /><span class="num">${String(i + 1).padStart(2, "0")}</span></div>`
@@ -46,21 +46,65 @@ projects.forEach((p, i) => {
   track.appendChild(card);
 });
 
-// Tech stack icons stored locally, shown on a small glass badge
-const tiles = el("div", "tiles");
-tech.forEach(([name, file]) => {
-  const tile = el("div", "tile");
-  const ico = el("span", "ico");
-  const img = new Image();
-  img.alt = "";
-  img.loading = "lazy";
-  img.src = `img/tech/${file}`;
-  img.onerror = () => img.replaceWith(el("b", "mono", name.slice(0, 2)));
-  ico.appendChild(img);
-  tile.append(ico, el("span", "nm", name));
-  tiles.appendChild(tile);
+// Research paper
+(function () {
+  const r = research;
+  const links = (r.links || [])
+    .map(([t, u]) => `<a class="btn" href="${u}" target="_blank" rel="noopener">${t} &nearr;</a>`)
+    .join("");
+  document.getElementById("paper").innerHTML = `
+    <span class="kicker">${r.kicker}</span>
+    <h3>${r.title}</h3>
+    <p class="by">${[r.authors, r.venue].filter(Boolean).join(" · ")}</p>
+    ${r.abstract ? `<p class="abs">${r.abstract}</p>` : ""}
+    <span class="tags">${r.tags.map((t) => `<i>${t}</i>`).join("")}</span>
+    ${links ? `<div class="links">${links}</div>` : ""}`;
+})();
+
+// Certifications: luxury cards with a gold-edged seal
+const certEl = document.getElementById("certGrid");
+const medal =
+  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="M12 6.2l.9 1.9 2.1.3-1.5 1.5.4 2.1-1.9-1-1.9 1 .4-2.1L9 8.4l2.1-.3z"/><path d="M8.6 14.2L7 22l5-3 5 3-1.6-7.8"/></svg>';
+certs.forEach(([name, by, when, mark, url]) => {
+  const mk = mark.startsWith("img:")
+    ? `<img src="img/tech/${mark.slice(4)}.svg" alt="" />`
+    : mark;
+  const card = el(
+    url ? "a" : "article",
+    "cert",
+    `<div class="top"><span class="seal">${medal}</span><span class="date">${when}</span></div>
+     <h3>${name}</h3>
+     <p class="by"><span class="mk">${mk}</span>${by}</p>
+     <span class="rule"></span><span class="tagline">${url ? "VERIFY CREDENTIAL &nearr;" : "CERTIFIED"}</span>`
+  );
+  if (url) {
+    card.href = url;
+    card.target = "_blank";
+    card.rel = "noopener";
+  }
+  certEl.appendChild(card);
 });
-document.getElementById("stackGrid").appendChild(tiles);
+
+// Tech stack: full-colour icons stored locally, shown on a small glass badge
+const stackEl = document.getElementById("stackGrid");
+tech.forEach((g) => {
+  const wrap = el("div", null, `<h3>${g.group}</h3>`);
+  const tiles = el("div", "tiles");
+  g.items.forEach(([name, file]) => {
+    const tile = el("div", "tile");
+    const ico = el("span", "ico");
+    const img = new Image();
+    img.alt = "";
+    img.loading = "lazy";
+    img.src = `img/tech/${file}.svg`;
+    img.onerror = () => img.replaceWith(el("b", "mono", name.slice(0, 2)));
+    ico.appendChild(img);
+    tile.append(ico, el("span", "nm", name));
+    tiles.appendChild(tile);
+  });
+  wrap.appendChild(tiles);
+  stackEl.appendChild(wrap);
+});
 
 /* ---------- theme toggle ---------- */
 document.getElementById("theme").addEventListener("click", () => {

@@ -1803,3 +1803,6 @@ a.cert {
 .duo { grid-template-columns: 1fr; }
 .pcard .art.photo img[src$="test-automation.png"] { object-position: left bottom; }
 .pcard .art.photo img[src$="intelliroads.png"] { object-position: left bottom; }
+
+/* short sections keep full height so the avatar can settle at the side */
+@media (min-width: 961px) { #experience.sec, #research.sec { min-height: 100vh; } }
