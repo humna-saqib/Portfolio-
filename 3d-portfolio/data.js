@@ -3,11 +3,15 @@
 const tech = [
   {
     group: "AI & LLM",
-    items: [["OpenAI API", "openai"], ["LangChain", "langchain"], ["LangGraph", "langgraph"], ["RAG", "rag"]],
+    items: [
+      ["Claude Code", "claude"], ["Claude API", "claude"], ["MCP", "mcp"], ["AI agents", "agents"],
+      ["Prompt engineering", "prompt"], ["OpenAI API", "openai"], ["LangChain", "langchain"],
+      ["LangGraph", "langgraph"], ["RAG", "rag"],
+    ],
   },
   {
-    group: "Development",
-    items: [["Python", "python"], ["FastAPI", "fastapi"], ["React", "react"], ["Docker", "docker"]],
+    group: "Development & automation",
+    items: [["Python", "python"], ["FastAPI", "fastapi"], ["Django", "django"], ["Google Apps Script", "appsscript"]],
   },
 ];
 
