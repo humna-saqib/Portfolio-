@@ -2,8 +2,5 @@
   "framework": null,
   "installCommand": "",
   "buildCommand": "",
-  "outputDirectory": ".",
-  "redirects": [
-    { "source": "/Humna_Saqib_AI_FullStack_Resume.pdf", "destination": "/resume.pdf" }
-  ]
+  "outputDirectory": "."
 }

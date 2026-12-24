@@ -7,18 +7,20 @@ const el = (tag, cls, html) => {
   return n;
 };
 
-// Timeline
-const timelineEl = document.getElementById("timeline");
-timeline.forEach((t) => {
-  const row = el("article", "tl");
-  row.innerHTML = `
-    <span class="when">${t.when}</span>
-    <div>
-      <h3>${t.title}</h3>
-      <p class="place">${t.place}</p>
-      <ul>${t.points.map((p) => `<li>${p}</li>`).join("")}</ul>
-    </div>`;
-  timelineEl.appendChild(row);
+// Experience and journey timelines
+[["expList", experience], ["journeyList", journey]].forEach(([id, rows]) => {
+  const list = document.getElementById(id);
+  rows.forEach((t) => {
+    const row = el("article", "tl");
+    row.innerHTML = `
+      <span class="when">${t.when}</span>
+      <div>
+        <h3>${t.title}</h3>
+        <p class="place">${t.place}</p>
+        <ul>${t.points.map((p) => `<li>${p}</li>`).join("")}</ul>
+      </div>`;
+    list.appendChild(row);
+  });
 });
 
 // Projects
@@ -28,7 +30,7 @@ projects.forEach((p, i) => {
   card.dataset.group = p.group;
   card.style.setProperty("--h", p.hue);
   const link = p.href
-    ? `<a class="go" href="${p.href}" target="_blank" rel="noopener">${p.cta} &nearr;</a>`
+    ? `<a class="go" href="${p.href}" target="_blank" rel="noopener">View code &nearr;</a>`
     : "";
   const art = p.img
     ? `<div class="art photo"><img src="${p.img}" alt="${p.title} preview" loading="lazy" decoding="async" /><span class="num">${String(i + 1).padStart(2, "0")}</span></div>`
@@ -36,7 +38,6 @@ projects.forEach((p, i) => {
   card.innerHTML = `
     ${art}
     <div class="body">
-      <span class="kicker">${p.kicker}</span>
       <h3>${p.title}</h3>
       <p>${p.desc}</p>
       <span class="tags">${p.tags.map((t) => `<i>${t}</i>`).join("")}</span>
@@ -45,101 +46,21 @@ projects.forEach((p, i) => {
   track.appendChild(card);
 });
 
-// Research paper
-(function () {
-  const r = research;
-  const links = (r.links || [])
-    .map(([t, u]) => `<a class="btn" href="${u}" target="_blank" rel="noopener">${t} &nearr;</a>`)
-    .join("");
-  document.getElementById("paper").innerHTML = `
-    <span class="kicker">${r.kicker}</span>
-    <h3>${r.title}</h3>
-    <p class="by">${[r.authors, r.venue].filter(Boolean).join(" · ")}</p>
-    ${r.abstract ? `<p class="abs">${r.abstract}</p>` : ""}
-    <span class="tags">${r.tags.map((t) => `<i>${t}</i>`).join("")}</span>
-    ${links ? `<div class="links">${links}</div>` : ""}`;
-})();
-
-// Certifications: luxury cards with a gold-edged seal
-const certEl = document.getElementById("certGrid");
-const medal =
-  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="M12 6.2l.9 1.9 2.1.3-1.5 1.5.4 2.1-1.9-1-1.9 1 .4-2.1L9 8.4l2.1-.3z"/><path d="M8.6 14.2L7 22l5-3 5 3-1.6-7.8"/></svg>';
-certs.forEach(([name, by, when, mark, url]) => {
-  const mk = mark.startsWith("img:")
-    ? `<img src="img/tech/${mark.slice(4)}.svg" alt="" />`
-    : mark;
-  const card = el(
-    url ? "a" : "article",
-    "cert",
-    `<div class="top"><span class="seal">${medal}</span><span class="date">${when}</span></div>
-     <h3>${name}</h3>
-     <p class="by"><span class="mk">${mk}</span>${by}</p>
-     <span class="rule"></span><span class="tagline">${url ? "VERIFY CREDENTIAL &nearr;" : "CERTIFIED"}</span>`
-  );
-  if (url) {
-    card.href = url;
-    card.target = "_blank";
-    card.rel = "noopener";
-  }
-  certEl.appendChild(card);
+// Tech stack icons stored locally, shown on a small glass badge
+const tiles = el("div", "tiles");
+tech.forEach(([name, file]) => {
+  const tile = el("div", "tile");
+  const ico = el("span", "ico");
+  const img = new Image();
+  img.alt = "";
+  img.loading = "lazy";
+  img.src = `img/tech/${file}`;
+  img.onerror = () => img.replaceWith(el("b", "mono", name.slice(0, 2)));
+  ico.appendChild(img);
+  tile.append(ico, el("span", "nm", name));
+  tiles.appendChild(tile);
 });
-
-// Education and awards continue the timeline, each with its own side dot
-(function () {
-  const edu = el("article", "tl");
-  edu.innerHTML = `
-    <span class="when">${education.label}</span>
-    <div>
-      <h3>${education.title}</h3>
-      <p class="place">${education.place}</p>
-      <ul>${education.points.map((p) => `<li>${p}</li>`).join("")}</ul>
-      <span class="tags subjects">${education.subjects.map((s) => `<i>${s}</i>`).join("")}</span>
-    </div>`;
-  const aw = el("article", "tl");
-  aw.innerHTML = `
-    <span class="when">Awards</span>
-    <div>
-      <h3>Academic excellence</h3>
-      <div class="awards">${awards
-        .map(([t, s]) => `<span class="award"><b>${t}</b><i>${s}</i></span>`)
-        .join("")}</div>
-    </div>`;
-  timelineEl.append(edu, aw);
-})();
-
-// Process steps: a connected flow
-const stepsEl = document.getElementById("steps");
-steps.forEach(([title, text, icon], i) => {
-  stepsEl.appendChild(
-    el(
-      "article",
-      "step",
-      `<div class="node"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${icon}</svg></div>
-       <span class="num">STEP ${String(i + 1).padStart(2, "0")}</span><h3>${title}</h3><p>${text}</p>`
-    )
-  );
-});
-
-// Tech stack: full-colour icons stored locally, shown on a small glass badge
-const stackEl = document.getElementById("stackGrid");
-tech.forEach((g) => {
-  const wrap = el("div", null, `<h3>${g.group}</h3>`);
-  const tiles = el("div", "tiles");
-  g.items.forEach(([name, file]) => {
-    const tile = el("div", "tile");
-    const ico = el("span", "ico");
-    const img = new Image();
-    img.alt = "";
-    img.loading = "lazy";
-    img.src = `img/tech/${file}.svg`;
-    img.onerror = () => img.replaceWith(el("b", "mono", name.slice(0, 2)));
-    ico.appendChild(img);
-    tile.append(ico, el("span", "nm", name));
-    tiles.appendChild(tile);
-  });
-  wrap.appendChild(tiles);
-  stackEl.appendChild(wrap);
-});
+document.getElementById("stackGrid").appendChild(tiles);
 
 /* ---------- theme toggle ---------- */
 document.getElementById("theme").addEventListener("click", () => {
@@ -474,15 +395,6 @@ document.getElementById("prev").addEventListener("click", () =>
 document.getElementById("next").addEventListener("click", () =>
   track.scrollBy({ left: step(), behavior: "smooth" })
 );
-
-document.getElementById("filters").addEventListener("click", (e) => {
-  const b = e.target.closest("button");
-  if (!b) return;
-  document.querySelectorAll("#filters button").forEach((x) => x.classList.toggle("on", x === b));
-  cards.forEach((c) => (c.hidden = b.dataset.f !== "all" && c.dataset.group !== b.dataset.f));
-  track.scrollTo({ left: 0 });
-  buildDots();
-});
 
 // Drag to scroll with a mouse
 let drag = null;
