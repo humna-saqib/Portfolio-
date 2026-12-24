@@ -414,58 +414,6 @@ window.addEventListener("resize", () => {
   }, 250);
 });
 
-/* ---------- project carousel ---------- */
-const cards = [...track.children];
-const dotsEl = document.getElementById("dots");
-const visibleCards = () => cards.filter((c) => !c.hidden);
-const step = () => {
-  const c = visibleCards()[0];
-  return c ? c.offsetWidth + 22 : 400;
-};
-
-function buildDots() {
-  dotsEl.innerHTML = "";
-  visibleCards().forEach(() => dotsEl.appendChild(document.createElement("i")));
-  updateDots();
-}
-function updateDots() {
-  const idx = Math.round(track.scrollLeft / step());
-  [...dotsEl.children].forEach((d, i) => d.classList.toggle("on", i === idx));
-}
-track.addEventListener("scroll", updateDots, { passive: true });
-document.getElementById("prev").addEventListener("click", () =>
-  track.scrollBy({ left: -step(), behavior: "smooth" })
-);
-document.getElementById("next").addEventListener("click", () =>
-  track.scrollBy({ left: step(), behavior: "smooth" })
-);
-
-// Drag to scroll with a mouse
-let drag = null;
-track.addEventListener("pointerdown", (e) => {
-  if (e.pointerType !== "mouse") return;
-  drag = { x: e.clientX, left: track.scrollLeft, moved: false };
-});
-window.addEventListener("pointermove", (e) => {
-  if (!drag) return;
-  const dx = e.clientX - drag.x;
-  if (Math.abs(dx) > 5) {
-    drag.moved = true;
-    track.classList.add("dragging");
-  }
-  if (drag.moved) track.scrollLeft = drag.left - dx;
-});
-window.addEventListener("pointerup", () => {
-  if (!drag) return;
-  const moved = drag.moved;
-  drag = null;
-  track.classList.remove("dragging");
-  if (moved) {
-    track.addEventListener("click", (e) => e.preventDefault(), { once: true, capture: true });
-  }
-});
-buildDots();
-
 /* ---------- custom cursor: glowing gradient orb ---------- */
 if (matchMedia("(hover: hover) and (pointer: fine)").matches) {
   const orb = document.querySelector(".cursor .dot");

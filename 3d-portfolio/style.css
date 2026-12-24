@@ -1803,3 +1803,10 @@ a.cert {
 
 .lead.phone { margin: 0 0 32px; }
 .lead.phone a { color: inherit; }
+
+/* projects: a grid in its own column, clear of the avatar */
+.work-grid { margin-top: 32px; max-width: 760px; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; }
+.work-grid .pcard { width: auto; }
+@media (min-width: 961px) {
+  #work .wrap { width: auto; max-width: none; margin: 0; padding-left: max(6vw, calc((100vw - 1180px) / 2)); padding-right: 42vw; }
+}
