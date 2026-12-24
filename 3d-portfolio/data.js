@@ -3,54 +3,11 @@
 const tech = [
   {
     group: "AI & LLM",
-    items: [
-      ["OpenAI", "openai"],
-      ["LangChain", "langchain"],
-      ["LangGraph", "langgraph"],
-      ["Hugging Face", "huggingface"],
-      ["TensorFlow", "tensorflow"],
-      ["scikit-learn", "scikit"],
-      ["FAISS", "faiss"],
-      ["Groq", "groq"],
-    ],
+    items: [["OpenAI API", "openai"], ["LangChain", "langchain"], ["LangGraph", "langgraph"], ["RAG", "rag"]],
   },
   {
-    group: "Backend & automation",
-    items: [
-      ["Python", "python"],
-      ["FastAPI", "fastapi"],
-      ["Django", "django"],
-      ["Node.js", "nodejs"],
-      ["n8n", "n8n"],
-      ["Supabase", "supabase"],
-      ["PostgreSQL", "postgres"],
-      ["MongoDB", "mongodb"],
-    ],
-  },
-  {
-    group: "Frontend",
-    items: [
-      ["Next.js", "nextjs"],
-      ["React", "react"],
-      ["TypeScript", "typescript"],
-      ["JavaScript", "javascript"],
-      ["HTML5", "html5"],
-      ["CSS3", "css3"],
-      ["Streamlit", "streamlit"],
-    ],
-  },
-  {
-    group: "Testing & DevOps",
-    items: [
-      ["Playwright", "playwright"],
-      ["Docker", "docker"],
-      ["GitHub Actions", "actions"],
-      ["Linux", "linux"],
-      ["Git", "git"],
-      ["GitHub", "github"],
-      ["Postman", "postman"],
-      ["Vercel", "vercel"],
-    ],
+    group: "Development",
+    items: [["Python", "python"], ["FastAPI", "fastapi"], ["React", "react"], ["Docker", "docker"]],
   },
 ];
 
@@ -134,7 +91,6 @@ const certs = [
   ["Micro1 AI Interview Performance Certificate", "Micro1", "Jul 2026", "M1"],
   ["Project Management course", "Udemy", "Jun 2026", "U"],
   ["Python Developer", "SoloLearn", "Nov 2025", "SL"],
-  ["Career Essentials in GitHub Professional Certificate", "GitHub", "Aug 2024", "img:github"],
 ];
 
 // Fill in link / venue / abstract below when you have them; empty fields are hidden.

@@ -1792,15 +1792,9 @@ a.cert {
   text-decoration: none;
 }
 
-/* what I do: two cards */
-.duo { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 48px; }
-.duo .paper { margin: 0; padding: 32px; }
-.duo .paper .tags { margin-top: 16px; }
 #journey.sec { padding: 96px 0; }
-@media (max-width: 1100px) { .duo { grid-template-columns: 1fr; } }
 
 #about .lead { margin-top: 24px; }
-.duo { grid-template-columns: 1fr; }
 .pcard .art.photo img[src$="test-automation.png"] { object-position: left bottom; }
 .pcard .art.photo img[src$="intelliroads.png"] { object-position: left bottom; }
 
